@@ -1,7 +1,6 @@
 #!/bin/bash
 
 #SBATCH --job-name=synth_endes
-#SBATCH --account=none
 #SBATCH --partition=cpu
 #SBATCH --output=logs/%x-%j.out
 #SBATCH --error=logs/%x-%j.err
@@ -15,8 +14,7 @@
 #SBATCH --mail-type=ALL
 
 module purge
-module load R/4.6.1
-export PATH="$PATH:/mnt/home/guid/software/R/bin"
+module load R
 export R_LIBS_USER="/mnt/home/dd198b/.R/4.6.1"
 
 export OMP_NUM_THREADS=1
@@ -28,8 +26,7 @@ echo "R: $(which R) (R_HOME $(R RHOME))"; R --version | head -n 1
 cd "${SLURM_SUBMIT_DIR}"
 
 # Prepend the writable library after startup: Renviron/Rprofile files can override R_LIBS_USER
-Rscript -e 'lib <- "/mnt/home/dd198b/.R/4.6.1"; stopifnot(dir.exists(lib))
-.libPaths(c(lib, .libPaths())); print(.libPaths())
+Rscript -e '.libPaths(c(lib, .libPaths())); print(.libPaths())
 source("R/synth-generation.R")
 generate_synth(arrow::read_parquet(here::here("data", "endes-clean", "adults-clean.parquet")),
                n = 24690000)'
