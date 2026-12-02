@@ -29,7 +29,7 @@ cd "${SLURM_SUBMIT_DIR}"
 Rscript -e 'print(.libPaths())
 source("R/synth-generation.R")
 generate_synth(arrow::read_parquet(here::here("data", "endes-clean", "adults-clean.parquet")),
-               n = 24690000)'
+               n = 100000)'
 status=$?
 echo "synthesis exit status: $status"
 
