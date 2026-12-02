@@ -26,7 +26,7 @@ echo "R: $(which R) (R_HOME $(R RHOME))"; R --version | head -n 1
 cd "${SLURM_SUBMIT_DIR}"
 
 # Prepend the writable library after startup: Renviron/Rprofile files can override R_LIBS_USER
-Rscript -e '.libPaths(c(lib, .libPaths())); print(.libPaths())
+Rscript -e 'print(.libPaths())
 source("R/synth-generation.R")
 generate_synth(arrow::read_parquet(here::here("data", "endes-clean", "adults-clean.parquet")),
                n = 24690000)'
