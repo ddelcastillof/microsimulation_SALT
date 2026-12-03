@@ -200,7 +200,9 @@ cleaning_endes <- function(data = here::here("data", "endes-proc", "compiled.par
 
   # Measurements, counts, ages and durations. Every other column becomes a factor.
   # Top codes stay as values: QS23 and HV220 97 = 97 or more, HV238 95 = 10 or more
-  # households, HV245 and HV246* 95 = more than 95
+  # households, HV245 and HV246* 95 = more than 95.
+  # syn() warns that QS212XB and SHTOTH (counts) have 5 or fewer levels. They stay numeric:
+  # CART resamples observed values, so only parametric methods would need factors
   cont_cols <- c(
     # CSALUD01
     "QS23", "QSNINOS", qs212_cols, "QS900", "QS901", "QS903S", "QS903D", "QS905S", "QS905D",
