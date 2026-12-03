@@ -14,8 +14,9 @@
 #SBATCH --mail-type=ALL
 
 module purge
-module load R
-export R_LIBS_USER="/mnt/home/dd198b/.R/4.6.1"
+module load miniforge
+
+conda activate synth
 
 export OMP_NUM_THREADS=1
 export MKL_NUM_THREADS=1
